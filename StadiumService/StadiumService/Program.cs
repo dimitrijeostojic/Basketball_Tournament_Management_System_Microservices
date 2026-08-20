@@ -70,13 +70,8 @@ builder.Services.AddTransient<GlobalExceptionHandlingMiddleware>();
 builder.Services.AddProblemDetails();
 builder.Services.AddAuthorization();
 
-var mongoOptions = builder.Configuration.GetSection("MongoDb").Get<MongoDbOptions>()!;
-
-builder.Services.AddHealthChecks()
-    .AddMongoDb(
-        mongodbConnectionString: mongoOptions.ConnectionString,
-        name: "mongodb",
-        tags: ["db", "mongo"]);
+// Liveness-only health check: vraca 200 cim app servira HTTP (ne dira bazu).
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 

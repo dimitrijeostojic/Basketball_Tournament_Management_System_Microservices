@@ -75,17 +75,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 builder.Services.AddTransient<GlobalExceptionMiddleware>();
 builder.Services.AddProblemDetails();
 
-var rabbitMqOptions = builder.Configuration.GetSection("RabbitMq").Get<RabbitMqOptions>()!;
-
-builder.Services.AddHealthChecks()
-    .AddSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")!,
-        name: "sqlserver",
-        tags: ["db", "sql"])
-    .AddRabbitMQ(
-        rabbitConnectionString: $"amqp://{rabbitMqOptions.Username}:{rabbitMqOptions.Password}@{rabbitMqOptions.Host}",
-        name: "rabbitmq",
-        tags: ["messaging"]);
+// Liveness-only health check: vraca 200 cim app servira HTTP (ne dira bazu/broker).
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 

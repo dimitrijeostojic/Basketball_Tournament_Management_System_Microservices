@@ -45,11 +45,8 @@ builder.Services.AddTransient<GlobalExceptionHandlingMiddleware>();
 builder.Services.AddProblemDetails();
 builder.Services.AddAuthorization();
 
-builder.Services.AddHealthChecks()
-    .AddSqlServer(
-        builder.Configuration.GetConnectionString("DefaultConnection")!,
-        name: "sqlserver",
-        tags: ["db", "sql"]);
+// Liveness-only health check: vraca 200 cim app servira HTTP (ne dira bazu).
+builder.Services.AddHealthChecks();
 
 var app = builder.Build();
 
