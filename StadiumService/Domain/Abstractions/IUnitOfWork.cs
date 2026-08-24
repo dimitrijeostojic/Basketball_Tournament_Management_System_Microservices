@@ -2,5 +2,5 @@
 
 public interface IUnitOfWork
 {
-    Task SaveChanges(CancellationToken cancellationToken);
+    Task<int> SaveChangesAsync(CancellationToken cancellationToken);
 }

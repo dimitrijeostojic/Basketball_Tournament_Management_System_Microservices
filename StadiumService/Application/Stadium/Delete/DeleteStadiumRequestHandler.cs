@@ -21,7 +21,7 @@ internal sealed class DeleteStadiumRequestHandler(
             return Result<DeleteStadiumResponse>.Failure(ApplicationErrors.NotFound);
 
         _stadiumRepository.Delete(stadium);
-        await _unitOfWork.SaveChanges(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
         return Result<DeleteStadiumResponse>.Success(new DeleteStadiumResponse()
         {
             Message = $"Stadium with PublicId {request.PublicId} has been deleted successfully."

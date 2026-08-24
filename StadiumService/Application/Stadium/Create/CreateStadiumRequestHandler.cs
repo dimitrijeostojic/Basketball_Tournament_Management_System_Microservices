@@ -17,7 +17,7 @@ internal sealed class CreateStadiumRequestHandler(
     {
         var stadium = Domain.Entities.Stadium.Create(request.StadiumName, request.City, request.Capacity);
         await _stadiumRepository.CreateAsync(stadium, cancellationToken);
-        await _unitOfWork.SaveChanges(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
         return Result<CreateStadiumResponse>.Success(new CreateStadiumResponse
         {
             PublicId = stadium.PublicId,

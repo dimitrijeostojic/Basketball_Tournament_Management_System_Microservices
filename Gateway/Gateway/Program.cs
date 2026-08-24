@@ -40,11 +40,14 @@ builder.Services.AddRateLimiter(options =>
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
+builder.Services.AddHealthChecks();
+
 var app = builder.Build();
 
 app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.MapReverseProxy();
+app.MapHealthChecks("/health");
 
 app.Run();
