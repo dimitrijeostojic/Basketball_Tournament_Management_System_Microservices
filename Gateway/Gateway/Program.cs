@@ -31,8 +31,11 @@ builder.Services.AddRateLimiter(options =>
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
     options.AddFixedWindowLimiter("fixed", opt =>
     {
-        opt.PermitLimit = 5;
-        opt.Window = TimeSpan.FromSeconds(10);
+        // Vrednosti su izdvojene u konfiguraciju kako bi mogle biti podignute
+        // tokom merenja performansi, bez izmene koda.
+        opt.PermitLimit = builder.Configuration.GetValue("RateLimiting:PermitLimit", 5);
+        opt.Window = TimeSpan.FromSeconds(
+            builder.Configuration.GetValue("RateLimiting:WindowSeconds", 10));
         opt.QueueLimit = 0;
     });
 });
