@@ -122,6 +122,9 @@ namespace Infrastructure.Migrations
                     b.Property<int?>("ForfeitLoser")
                         .HasColumnType("int");
 
+                    b.Property<Guid?>("GroupPublicId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<int?>("HomePoints")
                         .HasColumnType("int");
 
@@ -154,6 +157,8 @@ namespace Infrastructure.Migrations
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("GroupPublicId");
 
                     b.ToTable("Matches");
                 });

@@ -26,6 +26,7 @@ public sealed class ApplicationDbContext(DbContextOptions<ApplicationDbContext> 
             entity.Property(e => e.StadiumName).IsRequired().HasMaxLength(200);
             entity.Property(e => e.StartTime).IsRequired();
             entity.Property(e => e.Status).IsRequired();
+            entity.HasIndex(e => e.GroupPublicId);
         });
 
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(ApplicationDbContext).Assembly);

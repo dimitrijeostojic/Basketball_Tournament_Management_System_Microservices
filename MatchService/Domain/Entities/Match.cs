@@ -10,6 +10,13 @@ public sealed class Match : Entity
     public string HomeTeamName { get; private set; } = string.Empty;
     public string AwayTeamName { get; private set; } = string.Empty;
     public string StadiumName { get; private set; } = string.Empty;
+
+    // Grupa kojoj pripadaju oba tima u trenutku zakazivanja. Vrednost je null
+    // kada timovi nisu iz iste grupe. U monolitu se ova cinjenica dobija
+    // spajanjem tabela Matches, Teams i Groups; posto MatchService nema pristup
+    // podacima o grupama, vrednost se cuva uz mec, kao i nazivi timova.
+    public Guid? GroupPublicId { get; private set; }
+
     public DateTime StartTime { get; private set; }
     public MatchStatus Status { get; private set; }
     public int? HomePoints { get; private set; }
@@ -74,6 +81,13 @@ public sealed class Match : Entity
         return this;
     }
 
+    public Match UpdateGroup(Guid? groupPublicId)
+    {
+        EnsureNotFinishedOrCancelled();
+        GroupPublicId = groupPublicId;
+        return this;
+    }
+
     public static Match Schedule(
         Guid homeTeamPublicId,
         Guid awayTeamPublicId,
@@ -81,7 +95,8 @@ public sealed class Match : Entity
         string homeTeamName,
         string awayTeamName,
         string stadiumName,
-        DateTime startTime)
+        DateTime startTime,
+        Guid? groupPublicId = null)
     {
         if (homeTeamPublicId == awayTeamPublicId)
             throw new InvalidOperationException("Home and away team must be different.");
@@ -97,6 +112,7 @@ public sealed class Match : Entity
             HomeTeamName = homeTeamName,
             AwayTeamName = awayTeamName,
             StadiumName = stadiumName,
+            GroupPublicId = groupPublicId,
             StartTime = startTime,
             Status = MatchStatus.Scheduled
         };

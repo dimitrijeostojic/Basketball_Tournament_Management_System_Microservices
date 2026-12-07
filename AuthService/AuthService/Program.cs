@@ -5,6 +5,7 @@ using AuthService.Middleware;
 using AuthService.OptionsSetup;
 using Infrastructure;
 using Infrastructure.Options;
+using Infrastructure.Seed;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
@@ -54,6 +55,13 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 await app.ApplyMigrationsAsync();
+
+// Kao i u monolitu, administratorski nalog se upisuje pri pokretanju,
+// ukoliko su pristupni podaci prosledjeni kroz konfiguraciju.
+using (var scope = app.Services.CreateScope())
+{
+    await AdminSeeder.SeedAsync(scope.ServiceProvider);
+}
 
 app.UseMiddleware<GlobalExceptionHandlingMiddleware>();
 app.UseAuthentication();

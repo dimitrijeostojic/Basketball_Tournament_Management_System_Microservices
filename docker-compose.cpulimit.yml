@@ -1,0 +1,9 @@
+# Dodatak za eksperiment skaliranja sa ogranicenim resursima (poglavlje 8).
+# Svakoj instanci MatchService-a i TeamService-a dodeljuje se najvise jedno
+# procesorsko jezgro, cime se oponasa rasporedjivanje na cvorove ogranicenog
+# kapaciteta. Ostale komponente nisu ogranicene.
+services:
+  team-service:
+    cpus: 1.0
+  match-service:
+    cpus: 1.0

@@ -1,0 +1,10 @@
+# Ogranicenje od jednog jezgra i za dodatne instance (uz docker-compose.scale.yml).
+services:
+  team-service-2:
+    cpus: 1.0
+  team-service-3:
+    cpus: 1.0
+  match-service-2:
+    cpus: 1.0
+  match-service-3:
+    cpus: 1.0

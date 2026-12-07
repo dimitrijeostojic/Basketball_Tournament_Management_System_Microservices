@@ -70,7 +70,8 @@ public sealed class CreateMatchRequestHandler(
             homeTeamName: homeTeam.TeamName,
             awayTeamName: awayTeam.TeamName,
             stadiumName: stadium.StadiumName,
-            startTime: request.StartTime);
+            startTime: request.StartTime,
+            groupPublicId: sameGroup ? homeTeam.GroupPublicId : null);
 
         await matchRepository.AddAsync(match, cancellationToken);
         await unitOfWork.SaveChangesAsync(cancellationToken);

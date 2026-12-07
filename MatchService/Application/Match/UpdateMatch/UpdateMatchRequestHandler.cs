@@ -67,6 +67,20 @@ internal sealed class UpdateMatchRequestHandler(
                     .UpdateStadium(stadium?.PublicId, stadium?.StadiumName)
                     .UpdateStartTime(request.StartTime);
 
+        // Izmenom tima moze se promeniti i to da li su oba tima iz iste grupe,
+        // pa se grupa meca ponovo odredjuje na osnovu oba tima.
+        if (homeTeam is not null || awayTeam is not null)
+        {
+            homeTeam ??= await _teamServiceClient.GetTeamByPublicIdAsync(match.HomeTeamPublicId, cancellationToken);
+            awayTeam ??= await _teamServiceClient.GetTeamByPublicIdAsync(match.AwayTeamPublicId, cancellationToken);
+            if (homeTeam is null || !homeTeam.Exists || awayTeam is null || !awayTeam.Exists)
+                return Result<UpdateMatchResponse>.Failure(ApplicationErrors.NotFound);
+
+            var sameGroup = homeTeam.GroupPublicId.HasValue
+                && homeTeam.GroupPublicId == awayTeam.GroupPublicId;
+            match.UpdateGroup(sameGroup ? homeTeam.GroupPublicId : null);
+        }
+
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
         return Result<UpdateMatchResponse>.Success(new UpdateMatchResponse { Match = match });

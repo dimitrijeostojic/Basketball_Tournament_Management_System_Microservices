@@ -9,6 +9,11 @@ namespace Application.Events;
 public sealed record MatchCompletedEvent
 {
     public Guid MatchPublicId { get; init; }
+
+    // Grupa unutar koje je mec odigran; null za mec izmedju timova iz
+    // razlicitih grupa, koji ne ulazi u tabelu plasmana.
+    public Guid? GroupPublicId { get; init; }
+
     public Guid HomeTeamPublicId { get; init; }
     public Guid AwayTeamPublicId { get; init; }
     public int HomePlayed { get; init; }

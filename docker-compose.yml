@@ -68,6 +68,9 @@ services:
       - Jwt__Issuer=${JWT_ISSUER}
       - Jwt__Audience=${JWT_AUDIENCE}
       - Jwt__ExpirationInMinutes=${JWT_EXPIRATION_MINUTES}
+      - SeedAdmin__Email=${SEED_ADMIN_EMAIL:-}
+      - SeedAdmin__Password=${SEED_ADMIN_PASSWORD:-}
+      - SeedAdmin__UserName=${SEED_ADMIN_USERNAME:-}
     ports:
       - "${AUTH_PORT}:8080"
     depends_on:

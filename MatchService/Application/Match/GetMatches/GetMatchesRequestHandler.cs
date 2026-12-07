@@ -11,7 +11,7 @@ public sealed class GetMatchesRequestHandler(IMatchRepository matchRepository)
         GetMatchesRequest request,
         CancellationToken cancellationToken)
     {
-        var matches = await matchRepository.GetAllAsync(cancellationToken);
+        var matches = await matchRepository.GetAllAsync(request.GroupPublicId, cancellationToken);
 
         var dtos = matches.Select(m => new GetMatchesDto
         {

@@ -1,5 +1,4 @@
-﻿using Application.Common;
-using Core;
+﻿using Core;
 using Domain.RepositoryInterfaces;
 using MediatR;
 
@@ -16,9 +15,6 @@ public sealed class GetGroupStandingsRequestHandler(
     {
         var teams = await teamRepository.GetByGroupPublicIdAsync(
             request.GroupPublicId, cancellationToken);
-
-        if (teams.Count == 0)
-            return Result<GetGroupStandingsResponse>.Failure(ApplicationErrors.NotFound);
 
         var standings = await standingRepository.GetByGroupPublicIdAsync(
             request.GroupPublicId, cancellationToken);

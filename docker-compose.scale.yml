@@ -1,0 +1,70 @@
+# --------------------------------------------------------------------
+# Dodatak za eksperiment skaliranja (poglavlje 8).
+#
+# Dodaje po dve instance MatchService-a i TeamService-a, jedinih servisa
+# koje opterecuju operacije citanja (lista meceva i tabela plasmana), i
+# prijavljuje ih Gateway-u kao dodatna odredista postojecih klastera.
+# AuthService i StadiumService ostaju u jednoj instanci.
+#
+# Pokretanje:
+#   docker compose -f docker-compose.yml -f docker-compose.scale.yml up -d
+# --------------------------------------------------------------------
+services:
+
+  team-service-2:
+    extends:
+      file: docker-compose.yml
+      service: team-service
+    container_name: team-service-2
+    ports: !override []
+    depends_on:
+      team-service:
+        condition: service_healthy
+
+  team-service-3:
+    extends:
+      file: docker-compose.yml
+      service: team-service
+    container_name: team-service-3
+    ports: !override []
+    depends_on:
+      team-service:
+        condition: service_healthy
+
+  match-service-2:
+    extends:
+      file: docker-compose.yml
+      service: match-service
+    container_name: match-service-2
+    ports: !override []
+    depends_on:
+      match-service:
+        condition: service_healthy
+
+  match-service-3:
+    extends:
+      file: docker-compose.yml
+      service: match-service
+    container_name: match-service-3
+    ports: !override []
+    depends_on:
+      match-service:
+        condition: service_healthy
+
+  gateway:
+    environment:
+      - ReverseProxy__Clusters__team-cluster__Destinations__team-destination-2__Address=http://team-service-2:8080/
+      - ReverseProxy__Clusters__team-cluster__Destinations__team-destination-3__Address=http://team-service-3:8080/
+      - ReverseProxy__Clusters__match-cluster__Destinations__match-destination-2__Address=http://match-service-2:8080/
+      - ReverseProxy__Clusters__match-cluster__Destinations__match-destination-3__Address=http://match-service-3:8080/
+      - ReverseProxy__Clusters__team-cluster__LoadBalancingPolicy=RoundRobin
+      - ReverseProxy__Clusters__match-cluster__LoadBalancingPolicy=RoundRobin
+    depends_on:
+      team-service-2:
+        condition: service_healthy
+      team-service-3:
+        condition: service_healthy
+      match-service-2:
+        condition: service_healthy
+      match-service-3:
+        condition: service_healthy

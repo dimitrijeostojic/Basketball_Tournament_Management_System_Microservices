@@ -15,6 +15,13 @@ public sealed class MatchCompletedEventConsumer(
     {
         var evt = context.Message;
 
+        // Tabela plasmana obuhvata iskljucivo meceve odigrane unutar grupe,
+        // kao i u monolitu, gde se plasman izvodi iz meceva u kojima oba tima
+        // pripadaju istoj grupi. Mec izmedju timova iz razlicitih grupa
+        // (GroupPublicId == null) ne menja plasman.
+        if (evt.GroupPublicId is null)
+            return;
+
         await ApplyStandingsAsync(
             evt.HomeTeamPublicId,
             evt.HomePlayed, evt.HomeWins, evt.HomeLosses,

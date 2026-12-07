@@ -32,6 +32,7 @@ public sealed class ForfeitMatchRequestHandler(
         await publishEndpoint.Publish(new MatchCompletedEvent
         {
             MatchPublicId = match.PublicId,
+            GroupPublicId = match.GroupPublicId,
             HomeTeamPublicId = delta.HomeTeamPublicId,
             AwayTeamPublicId = delta.AwayTeamPublicId,
             HomePlayed = delta.HomePlayed,

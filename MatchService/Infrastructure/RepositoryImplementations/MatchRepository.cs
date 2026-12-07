@@ -29,10 +29,18 @@ public sealed class MatchRepository(ApplicationDbContext context) : IMatchReposi
       => await _context.Matches
           .FirstOrDefaultAsync(m => m.PublicId == publicId, cancellationToken);
 
-    public async Task<List<Match>> GetAllAsync(CancellationToken cancellationToken = default)
-       => await _context.Matches
-           .OrderBy(m => m.StartTime)
-           .ToListAsync(cancellationToken);
+    public async Task<List<Match>> GetAllAsync(Guid? groupPublicId = null, CancellationToken cancellationToken = default)
+    {
+        var query = _context.Matches.AsQueryable();
+
+        // Isti filter kao u monolitu: mecevi u kojima oba tima pripadaju trazenoj grupi.
+        if (groupPublicId.HasValue)
+            query = query.Where(m => m.GroupPublicId == groupPublicId);
+
+        return await query
+            .OrderBy(m => m.StartTime)
+            .ToListAsync(cancellationToken);
+    }
 
     public async Task AddAsync(Match match, CancellationToken cancellationToken = default)
        => await _context.Matches.AddAsync(match, cancellationToken);
